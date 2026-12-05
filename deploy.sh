@@ -4,12 +4,15 @@ set -e
 
 trap 'rm -f function.zip' EXIT
 
-echo "Installing production dependencies..."
-npm ci --omit=dev --loglevel=error --no-audit --no-fund >/dev/null
+echo "Installing dependencies..."
+npm ci --include=dev --loglevel=error --no-audit --no-fund > /dev/null
+
+echo "Building application..."
+npm run build
 
 echo "Packaging Lambda function..."
 rm -f function.zip
-zip -qr function.zip index.js package.json src/ node_modules/
+zip -qj function.zip dist/index.js
 
 echo "Deploying to AWS Lambda..."
 

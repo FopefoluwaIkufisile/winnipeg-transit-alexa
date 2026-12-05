@@ -1,11 +1,12 @@
-const { DateTime } = require("luxon");
+import { DateTime } from "luxon";
 
-function timeUntil(time) {
+export function timeUntil(time: string): string {
   const target = DateTime.fromISO(time, {
     zone: "UTC-5",
   });
 
   const now = DateTime.now();
+
   const diffSeconds = Math.floor(target.diff(now, "seconds").seconds);
   const diffMinutes = Math.floor(diffSeconds / 60);
 
@@ -21,5 +22,3 @@ function timeUntil(time) {
 
   return "now";
 }
-
-module.exports = { timeUntil };

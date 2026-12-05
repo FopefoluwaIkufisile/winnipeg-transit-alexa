@@ -1,4 +1,4 @@
-function escapeSSML(text) {
+export function escapeSSML(text: string): string {
   return text
     .replace(/&/g, "&amp;")
     .replace(/</g, "&lt;")
@@ -6,5 +6,3 @@ function escapeSSML(text) {
     .replace(/"/g, "&quot;")
     .replace(/'/g, "&apos;");
 }
-
-module.exports = { escapeSSML };

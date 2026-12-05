@@ -1,18 +1,26 @@
 {
-  "name": "winnipeg-bus",
-  "version": "1.2.0",
-  "description": "alexa skill for winnipeg bus",
-  "main": "index.js",
+  "name": "winnipeg-transit-alexa",
+  "version": "1.0.0",
+  "description": "An Alexa skill for real-time Winnipeg Transit bus arrivals and schedules.",
+  "author": "Fopefoluwa Ikufisile",
+  "private": true,
+  "main": "dist/index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
+    "typecheck": "tsc --noEmit",
+    "build": "npm run typecheck && esbuild src/index.ts --bundle --platform=node --target=node22 --format=cjs --outfile=dist/index.js",
     "deploy": "bash deploy.sh"
   },
-  "author": "Amazon Alexa",
   "license": "Apache License",
   "dependencies": {
     "ask-sdk-core": "^2.7.0",
     "ask-sdk-model": "^1.19.0",
     "aws-sdk": "^2.326.0",
     "luxon": "^3.7.2"
+  },
+  "devDependencies": {
+    "@types/luxon": "^3.7.6",
+    "@types/node": "^22.20.7",
+    "esbuild": "^0.28.2",
+    "typescript": "^7.0.2"
   }
 }

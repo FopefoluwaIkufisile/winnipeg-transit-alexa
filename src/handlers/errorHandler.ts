@@ -1,24 +1,20 @@
-const Alexa = require("ask-sdk-core");
+import type { ErrorHandler } from "ask-sdk-core";
 
-/*
-Error handler
-*/
-const ErrorHandler = {
+export const GlobalErrorHandler: ErrorHandler = {
   canHandle() {
     return true;
   },
 
   handle(handlerInput, error) {
-    console.log(
+    console.error(
       "Failed request type:",
       handlerInput.requestEnvelope.request.type,
     );
-    console.log(error);
+
+    console.error(error);
 
     return handlerInput.responseBuilder
       .speak("Sorry, something went wrong.")
       .getResponse();
   },
 };
-
-module.exports = { ErrorHandler };

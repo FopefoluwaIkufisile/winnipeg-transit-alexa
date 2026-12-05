@@ -19,3 +19,6 @@ skill/
 
 # Logs
 *.log
+
+# Build output
+dist/
